@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palindrome Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Palindrome Checker</h2>
+    <p>Enter a number to check if it's a palindrome:</p>
+
+    <input type="number" id="num" placeholder="Enter a number">
+    <button onclick="checkPalindrome()">Check</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    
+    function reverseNumber(number) {
+      let reversed = 0;
+      let temp = number;
+      while (temp > 0) {
+        let digit = temp % 10;
+        reversed = reversed * 10 + digit;
+        temp = Math.floor(temp / 10);
+      }
+      return reversed;
+    }
+
+    
+    const isPalindrome = function(num) {
+      let reversed = reverseNumber(num);
+      return num === reversed;
+    };
+
+    
+    const showResult = (original, reversed, message) => {
+      document.getElementById("result").innerHTML = `
+        Original Number: <b>${original}</b><br>
+        Reversed Number: <b>${reversed}</b><br>
+        Result: <b>${message}</b>
+      `;
+    };
+
+    
+    function checkPalindrome() {
+      let num = parseInt(document.getElementById("num").value);
+      if (isNaN(num)) {
+        document.getElementById("result").innerHTML = " Please enter a valid number!";
+        return;
+      }
+
+      let reversedNum = reverseNumber(num);
+      let message = isPalindrome(num) ? "It is a Palindrome" : "It is NOT a Palindrome";
+
+      showResult(num, reversedNum, message);
+    }
+
+    
+    function outerFunction() {
+      let text = "Closure Example Working!";
+      function innerFunction() {
+        console.log(text);
+      }
+      innerFunction();
+    }
+    outerFunction();
+  </script>
+
+</body>
+</html>

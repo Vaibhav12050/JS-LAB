@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String Operations</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      max-width: 500px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    
+    label {
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 95%;
+      padding: 8px;
+      margin: 5px 0 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    p {
+      background-color: #f1f3f4;
+      padding: 8px;
+      border-radius: 5px;
+      margin-top: 5px;
+    }
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #ccc;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+
+    
+    <label>Enter a String:</label>
+    <input type="text" id="strInput" placeholder="Type text to reverse">
+    <button onclick="reverseString()">Reverse</button>
+    <p id="result1"></p>
+
+    <hr>
+
+    
+    <label>Enter a Paragraph:</label>
+    <textarea id="paraInput" rows="4" placeholder="Type your paragraph here..."></textarea>
+    <button onclick="countVowels()">Count Vowels</button>
+    <p id="result2"></p>
+  </div>
+
+  <script>
+    function reverseString() {
+      let str = document.getElementById("strInput").value;
+      let reversed = str.split("").reverse().join("");
+      document.getElementById("result1").innerHTML = "Reversed String: " + reversed;
+    }
+
+    function countVowels() {
+      let text = document.getElementById("paraInput").value.toLowerCase();
+      let vowels = "aeiou";
+      let count = 0;
+
+      for (let i = 0; i < text.length; i++) {
+        if (vowels.indexOf(text[i]) !== -1) {
+          count++;
+        }
+      }
+      document.getElementById("result2").innerHTML = "Total Vowels: " + count;
+    }
+  </script>
+
+</body>
+</html>

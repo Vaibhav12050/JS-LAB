@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌈 Multi Theme Switcher</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.5s ease, color 0.5s ease;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2em;
+      letter-spacing: 1px;
+    }
+
+    button {
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      margin: 10px;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .theme-name {
+      margin-top: 15px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    
+    .light {
+      background: linear-gradient(135deg, #ffffff, #d7eaff);
+      color: #222;
+    }
+    .light button {
+      background-color: #2196f3;
+    }
+
+    
+    .dark {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f8f8f8;
+    }
+    .dark button {
+      background-color: #ff9800;
+    }
+
+    
+    .pastel {
+      background: linear-gradient(135deg, #ffd1ff, #e0bbe4, #957dad);
+      color: #4a004a;
+    }
+    .pastel button {
+      background-color: #e91e63;
+    }
+
+    
+    .ocean {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+    }
+    .ocean button {
+      background-color: #004aad;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌗 Multi Theme Switcher</h1>
+
+  <button id="themeBtn">Switch Theme</button>
+
+  <p class="theme-name" id="themeName"></p>
+
+  <script>
+    const body = document.body;
+    const themeBtn = document.getElementById('themeBtn');
+    const themeName = document.getElementById('themeName');
+
+    
+    const themes = ['light', 'dark', 'pastel', 'ocean'];
+
+    
+    let currentTheme = localStorage.getItem('theme') || 'light';
+    body.classList.add(currentTheme);
+    themeName.textContent = `Current Theme: ${capitalize(currentTheme)}`;
+
+    
+    themeBtn.addEventListener('click', () => {
+      let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
+      const nextTheme = themes[nextIndex];
+      
+      body.classList.replace(currentTheme, nextTheme);
+      currentTheme = nextTheme;
+      localStorage.setItem('theme', nextTheme);
+      themeName.textContent = `Current Theme: ${capitalize(nextTheme)}`;
+    });
+
+  
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+  </script>
+
+</body>
+</html>

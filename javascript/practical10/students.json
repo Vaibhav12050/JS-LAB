@@ -1,0 +1,6 @@
+[
+  { "roll": 101, "name": "Zunaid Ansari", "course": "Computer Science", "grade": "A" },
+  { "roll": 102, "name": "Priya Sharma", "course": "Electronics", "grade": "B+" },
+  { "roll": 103, "name": "Aman Gupta", "course": "Mechanical", "grade": "A" },
+  { "roll": 104, "name": "Sneha Patil", "course": "Information Tech", "grade": "A" }
+]

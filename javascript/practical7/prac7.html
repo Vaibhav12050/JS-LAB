@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.5s ease;
+    }
+
+    .container {
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      padding: 25px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 360px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      color: #2f3640;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+    }
+
+    input[type="text"] {
+      width: 75%;
+      padding: 10px;
+      border: 2px solid #a5b1c2;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus {
+      border-color: #6c5ce7;
+      box-shadow: 0 0 6px #a29bfe;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+      color: white;
+      cursor: pointer;
+      margin-left: 5px;
+      font-weight: 500;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    li {
+      background: #f8f9fa;
+      margin-bottom: 10px;
+      padding: 12px 10px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      border-left: 5px solid #6c5ce7;
+    }
+
+    li:hover {
+      transform: translateX(5px);
+      background: #f1f2f6;
+      border-left-color: #a29bfe;
+    }
+
+    li span {
+      flex-grow: 1;
+      font-size: 15px;
+      color: #2f3542;
+    }
+
+    .actions button {
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      color: #fff;
+      margin-left: 5px;
+    }
+
+    .actions .edit {
+      background-color: #00b894;
+    }
+
+    .actions .edit:hover {
+      background-color: #00cec9;
+    }
+
+    .actions .delete {
+      background-color: #e17055;
+    }
+
+    .actions .delete:hover {
+      background-color: #d63031;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📝 My To-Do List</h2>
+    <input type="text" id="taskInput" placeholder="Enter a new task...">
+    <button id="addBtn">Add</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById('addBtn');
+    const taskInput = document.getElementById('taskInput');
+    const taskList = document.getElementById('taskList');
+
+    
+    addBtn.addEventListener('click', () => {
+      const taskText = taskInput.value.trim();
+      if (taskText === '') {
+        alert('⚠️ Please enter a task!');
+        return;
+      }
+
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${taskText}</span>
+        <div class="actions">
+          <button class="edit">✏️ Edit</button>
+          <button class="delete">🗑️ Delete</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+      taskInput.value = '';
+
+      
+      li.querySelector('.edit').addEventListener('click', () => {
+        const newTask = prompt('Edit your task:', li.querySelector('span').textContent);
+        if (newTask !== null && newTask.trim() !== '') {
+          li.querySelector('span').textContent = newTask.trim();
+        }
+      });
+
+      
+      li.querySelector('.delete').addEventListener('click', () => {
+        li.classList.add('fade-out');
+        setTimeout(() => li.remove(), 300);
+      });
+    });
+
+    
+    taskInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addBtn.click();
+    });
+  </script>
+
+</body>
+</html>

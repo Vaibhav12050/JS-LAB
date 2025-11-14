@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 Class Scheduler with Timer</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+      text-align: center;
+    }
+
+    .container {
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 420px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    h1 {
+      color: #2f3640;
+      margin-bottom: 10px;
+    }
+
+    #countdown {
+      font-size: 1.3em;
+      font-weight: 600;
+      color: #6c5ce7;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #6c5ce7;
+      color: white;
+    }
+
+    tr.active {
+      background: linear-gradient(135deg, #81ecec, #74b9ff);
+      font-weight: bold;
+      color: #000;
+    }
+
+    tr:hover {
+      background-color: #f1f2f6;
+    }
+
+    footer {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📚 Today's Class Schedule</h1>
+    <p id="countdown">Next class countdown: --:--:--</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Subject</th>
+        </tr>
+      </thead>
+      <tbody id="scheduleTable">
+        <tr><td>09:00 - 09:50</td><td>Mathematics</td></tr>
+        <tr><td>10:00 - 10:50</td><td>Physics</td></tr>
+        <tr><td>11:00 - 11:50</td><td>Computer Science</td></tr>
+        <tr><td>12:00 - 12:50</td><td>Chemistry</td></tr>
+        <tr><td>14:00 - 14:50</td><td>English</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+
+  <script>
+    const schedule = [
+      { start: "09:00", end: "09:50", subject: "Mathematics" },
+      { start: "10:00", end: "10:50", subject: "Physics" },
+      { start: "11:00", end: "11:50", subject: "Computer Science" },
+      { start: "12:00", end: "12:50", subject: "Chemistry" },
+      { start: "14:00", end: "14:50", subject: "English" }
+    ];
+
+    const countdownEl = document.getElementById("countdown");
+    const tableRows = document.querySelectorAll("#scheduleTable tr");
+
+    function updateSchedule() {
+      const now = new Date();
+      const currentTime = now.getHours() * 60 + now.getMinutes();
+      let activeIndex = -1;
+
+      schedule.forEach((cls, index) => {
+        const start = parseInt(cls.start.split(":")[0]) * 60 + parseInt(cls.start.split(":")[1]);
+        const end = parseInt(cls.end.split(":")[0]) * 60 + parseInt(cls.end.split(":")[1]);
+        
+        
+        if (currentTime >= start && currentTime < end) {
+          activeIndex = index;
+        }
+      });
+
+      tableRows.forEach((row, i) => {
+        row.classList.remove("active");
+        if (i === activeIndex) {
+          row.classList.add("active");
+        }
+      });
+
+      
+      let nextClass = schedule.find(cls => {
+        const start = parseInt(cls.start.split(":")[0]) * 60 + parseInt(cls.start.split(":")[1]);
+        return start > currentTime;
+      });
+
+      if (nextClass) {
+        const start = parseInt(nextClass.start.split(":")[0]) * 60 + parseInt(nextClass.start.split(":")[1]);
+        let diff = (start - currentTime) * 60; 
+        updateCountdown(diff, nextClass.subject);
+      } else {
+        countdownEl.textContent = "🎉 All classes completed for today!";
+      }
+    }
+
+    function updateCountdown(seconds, nextSubject) {
+      let remaining = seconds;
+      clearInterval(window.timer);
+      window.timer = setInterval(() => {
+        if (remaining <= 0) {
+          clearInterval(window.timer);
+          alert(`⏰ ${nextSubject} class is starting now!`);
+          updateSchedule();
+        } else {
+          const hrs = Math.floor(remaining / 3600);
+          const mins = Math.floor((remaining % 3600) / 60);
+          const secs = remaining % 60;
+          countdownEl.textContent = `Next class (${nextSubject}) starts in ${hrs.toString().padStart(2, '0')}:${mins
+            .toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+          remaining--;
+        }
+      }, 1000);
+    }
+
+    
+    updateSchedule();
+    setInterval(updateSchedule, 60000); 
+  </script>
+
+</body>
+</html>

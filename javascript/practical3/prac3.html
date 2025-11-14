@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Grade Calculator</h2>
+    <p>Enter marks for three subjects:</p>
+
+    <label>Compiler Construction:</label>
+    <input type="number" id="sub1" min="0" max="100" placeholder="Enter marks"><br>
+
+    <label>Computer Network:</label>
+    <input type="number" id="sub2" min="0" max="100" placeholder="Enter marks"><br>
+
+    <label>Data Compression:</label>
+    <input type="number" id="sub3" min="0" max="100" placeholder="Enter marks"><br>
+
+    <button onclick="calculateGrade()">Calculate Grade</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateGrade() {
+      
+      let s1 = parseFloat(document.getElementById("sub1").value);
+      let s2 = parseFloat(document.getElementById("sub2").value);
+      let s3 = parseFloat(document.getElementById("sub3").value);
+
+      
+      if (isNaN(s1) || isNaN(s2) || isNaN(s3)) {
+        document.getElementById("result").innerHTML = "⚠️ Please enter marks for all subjects!";
+        return;
+      }
+
+      
+      let avg = (s1 + s2 + s3) / 3;
+      let grade = "";
+
+      
+      if (avg > 90) {
+        grade = "A+";
+      } else if (avg >= 80) {
+        grade = "A";
+      } else if (avg >= 66) {
+        grade = "B";
+      } else if (avg >= 50) {
+        grade = "C";
+      } else {
+        grade = "Fail";
+      }
+
+      
+      document.getElementById("result").innerHTML =
+        `Average Marks: ${avg.toFixed(2)} <br> Your Grade is: ${grade}`;
+    }
+  </script>
+
+</body>
+</html>

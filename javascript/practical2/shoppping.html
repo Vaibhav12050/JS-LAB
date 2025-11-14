@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The WatchWave</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      margin-top: 0;
+      padding: 10px;
+    }
+    .products {
+      flex: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .product {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    .product img {
+      width: 80px;
+      height: 80px;
+    }
+    .bill-section {
+      flex: 1;
+      background: white;
+      padding: 10px;
+      margin-left: 10px;
+      border: 1px solid #ccc;
+      position: sticky;
+      top: 10px;
+    }
+    button {
+      margin-top: 5px;
+      padding: 5px;
+      width: 100%;
+      cursor: pointer;
+      background: #27ae60;
+      color: white;
+      border: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 5px;
+      text-align: center;
+    }
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 5px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>The WatchWave</h1>
+  </header>
+
+  <div class="container">
+    <div class="products">
+      <div class="product">
+        <img src="titan2.png" alt="Titan Gents Karishma Analog">
+        <h3>Titan Gents Karishma Analog</h3>
+        <p>Price: ₹2000</p>
+        Qty: <input type="number" id="classic" value="0" min="0">
+        <button onclick="addToCart('classic', 'Classic Watch')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="watch3.png" alt="Smart Watch">
+        <h3>Fire-Boltt Ninja Call Pro</h3>
+        <p>Price: ₹5000</p>
+        Qty: <input type="number" id="smart" value="0" min="0">
+        <button onclick="addToCart('smart', 'Smart Watch')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="watch4.png" alt="Luxury Watch">
+        <h3>Titan Neo Splash Quartz</h3>
+        <p>Price: ₹10000</p>
+        Qty: <input type="number" id="luxury" value="0" min="0">
+        <button onclick="addToCart('luxury', 'Luxury Watch')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="watch5.png" alt="Sports Watch">
+        <h3>Sports Watch</h3>
+        <p>Price: ₹3000</p>
+        Qty: <input type="number" id="sports" value="0" min="0">
+        <button onclick="addToCart('sports', 'Sports Watch')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="watch6.png" alt="Classic Watch">
+        <h3>Casio Vintage A-158WA-1Q</h3>
+        <p>Price: ₹3000</p>
+        Qty: <input type="number" id="classic2" value="0" min="0">
+        <button onclick="addToCart('classic2', 'Casio Vintage')">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="titan1.png" alt="Men's Quartz Watch">
+        <h3>Senstone Men's Watch Quartz</h3>
+        <p>Price: ₹3000</p>
+        Qty: <input type="number" id="sports2" value="0" min="0">
+        <button onclick="addToCart('sports2', 'Senstone Quartz')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="bill-section">
+      <h2>Bill Details</h2>
+      <div id="billBox">
+        <p>No items added yet.</p>
+      </div>
+      <button onclick="calculateBill()">Calculate Bill</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 The WatchWave</p>
+  </footer>
+
+  <script>
+    const prices = {
+      classic: 2000,
+      smart: 5000,
+      luxury: 10000,
+      sports: 3000,
+      classic2: 3000,
+      sports2: 3000
+    };
+
+    const cart = {};
+
+    function addToCart(id, name) {
+      const qty = parseInt(document.getElementById(id).value) || 0;
+      if (qty > 0) {
+        cart[id] = { name: name, qty: qty, price: prices[id] };
+      } else {
+        delete cart[id];
+      }
+    }
+
+    function calculateBill() {
+      const billBox = document.getElementById("billBox");
+      if (Object.keys(cart).length === 0) {
+        billBox.innerHTML = "<p>No items added yet.</p>";
+        return;
+      }
+
+      let html = "<table>";
+      html += "<tr><th>Watch</th><th>Qty</th><th>Price</th><th>Total</th></tr>";
+
+      let subtotal = 0;
+      for (let key in cart) {
+        const item = cart[key];
+        const total = item.price * item.qty;
+        subtotal += total;
+        html += `<tr><td>${item.name}</td><td>${item.qty}</td><td>₹${item.price}</td><td>₹${total}</td></tr>`;
+      }
+
+      html += `<tr><td colspan='3'><b>Total Amount</b></td><td>₹${subtotal}</td></tr>`;
+      html += "</table>";
+
+      billBox.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
